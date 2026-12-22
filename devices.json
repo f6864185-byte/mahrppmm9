@@ -1,0 +1,74 @@
+{
+  "8602014418": {
+    "unique_device_id": "Google|c73b21ff-4c0b-44ba-ab9e-492193c16fa6",
+    "client_ip": "82.167.12.33",
+    "brand": "Redmi",
+    "model": "Redmi Note 12 Pro",
+    "gpu_renderer": "Adreno (TM) 618",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  },
+  "83c75ef3336c7a7488a63ddb55a959b0": {
+    "unique_device_id": "Google|c73b21ff-4c0b-44ba-ab9e-492193c16fa6",
+    "client_ip": "82.167.12.33",
+    "brand": "Redmi",
+    "model": "Redmi Note 12 Pro",
+    "gpu_renderer": "Adreno (TM) 618",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  },
+  "8602014539": {
+    "unique_device_id": "Google|23da9d07-0931-4ac9-9980-d0fdd8726572",
+    "client_ip": "82.167.12.33",
+    "brand": "Vivo",
+    "model": "Vivo V2149",
+    "gpu_renderer": "Adreno (TM) 642L",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  },
+  "c805c7e34ada901e4a23b9e86642aefe": {
+    "unique_device_id": "Google|23da9d07-0931-4ac9-9980-d0fdd8726572",
+    "client_ip": "82.167.12.33",
+    "brand": "Vivo",
+    "model": "Vivo V2149",
+    "gpu_renderer": "Adreno (TM) 642L",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  },
+  "8602014634": {
+    "unique_device_id": "Google|c217a6b1-42c5-454b-9013-54cdb6626b4d",
+    "client_ip": "212.100.220.14",
+    "brand": "Realme",
+    "model": "Realme RMX3630",
+    "gpu_renderer": "Adreno (TM) 610",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 12 / API-31 (SP1A.210812.016)"
+  },
+  "39e2c0d200213a0c2044b1bc90f96ee8": {
+    "unique_device_id": "Google|c217a6b1-42c5-454b-9013-54cdb6626b4d",
+    "client_ip": "212.100.220.14",
+    "brand": "Realme",
+    "model": "Realme RMX3630",
+    "gpu_renderer": "Adreno (TM) 610",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 12 / API-31 (SP1A.210812.016)"
+  },
+  "8602014700": {
+    "unique_device_id": "Google|734d8783-0196-4224-b56b-aea9cc001c0a",
+    "client_ip": "82.167.12.33",
+    "brand": "Vivo",
+    "model": "Vivo V2149",
+    "gpu_renderer": "Adreno (TM) 642L",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  },
+  "277950cde24a6c65779d6b9ad9fb23fc": {
+    "unique_device_id": "Google|734d8783-0196-4224-b56b-aea9cc001c0a",
+    "client_ip": "82.167.12.33",
+    "brand": "Vivo",
+    "model": "Vivo V2149",
+    "gpu_renderer": "Adreno (TM) 642L",
+    "gpu_version": "OpenGL ES 3.2",
+    "system_software": "Android OS 13 / API-33 (TP1A.220624.014)"
+  }
+}
