@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100e08">
+<title>تركماني ستور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg:#100e08;--bg-elev:#1a170d;--surface:#221d10;--surface-2:#2f2916;--surface-3:#3f371e;
+  --border:rgba(255,209,26,.10);--border-hi:rgba(255,209,26,.22);
+  --text:#fffdf4;--text-2:#d0c69f;--text-3:#92855f;
+  --glow:rgba(248,205,32,.35);--glow-soft:rgba(248,205,32,.12);
+  --ok:#4ade80;--ok-soft:rgba(74,222,128,.12);
+  --bad:#fb7185;--bad-soft:rgba(251,113,133,.12);
+  --tg:#f7cc21;--tg-soft:rgba(247,204,33,.12);
+  --sans:'IBM Plex Sans Arabic',system-ui,sans-serif;
+  --display:'Outfit','IBM Plex Sans Arabic',sans-serif;
+  --r:16px;--r-sm:11px;--r-lg:22px;
+  --shadow:0 30px 80px rgba(0,0,0,.75),0 0 70px rgba(255,209,26,.10);
+  --glass:rgba(26,23,13,.72);
+  --brand:linear-gradient(135deg,#f8cd20 0%,#f3ca26 55%,#fce484 100%);
+  --brand-text:linear-gradient(180deg,#fef7db 0%,#fde893 55%,#fae48b 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(900px 560px at 88% -12%,rgba(248,205,32,.16),transparent 60%),
+             radial-gradient(700px 480px at -8% 108%,rgba(252,228,132,.12),transparent 55%),
+             radial-gradient(500px 400px at 50% 50%,rgba(247,204,33,.05),transparent 70%)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+button:disabled{cursor:not-allowed;opacity:.5}
+a{color:inherit}
+.hidden{display:none!important}
+:focus-visible{outline:none;box-shadow:0 0 0 3px var(--glow);border-radius:var(--r-sm)}
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:rgba(255,209,26,.25);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,209,26,.4)}
+
+/* Buttons */
+.btn{--b-bg:var(--surface-3);--b-c:var(--text);--b-bd:var(--border-hi);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;
+  border-radius:var(--r-sm);font-weight:600;font-size:13.5px;white-space:nowrap;text-decoration:none;
+  background:var(--b-bg);color:var(--b-c);border:1px solid var(--b-bd);
+  transition:transform .15s,background .2s,border-color .2s,box-shadow .25s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn-primary{--b-c:#19160c;--b-bd:transparent;background:var(--brand);box-shadow:0 6px 26px rgba(248,205,32,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-primary:hover:not(:disabled){box-shadow:0 10px 38px rgba(248,205,32,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-secondary{--b-bg:rgba(248,205,32,.08);--b-bd:rgba(248,205,32,.22)}
+.btn-secondary:hover:not(:disabled){--b-bg:rgba(248,205,32,.14)}
+.btn-success,.btn-telegram{--b-bg:rgba(74,222,128,.10);--b-c:#86efac;--b-bd:rgba(74,222,128,.3)}
+.btn-success:hover:not(:disabled),.btn-telegram:hover:not(:disabled){--b-bg:rgba(74,222,128,.18)}
+.btn-danger{--b-bg:rgba(251,113,133,.10);--b-c:#fda4af;--b-bd:rgba(251,113,133,.3)}
+.btn-danger:hover:not(:disabled){--b-bg:rgba(251,113,133,.18)}
+.btn-ghost{--b-bg:transparent;--b-bd:transparent;--b-c:var(--text-2)}
+.btn-ghost:hover:not(:disabled){--b-c:var(--text);--b-bg:var(--surface-2)}
+.btn-sm{height:34px;padding:0 12px;font-size:12.5px;border-radius:9px}
+.btn-icon{width:34px;padding:0}
+.btn-block{width:100%}
+.btn-spin{display:none;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+.btn.loading .btn-spin{display:inline-block}
+.btn.loading > i:not(.btn-spin),.btn.loading > span:not(.btn-spin){opacity:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lang-btn{height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--text-2);
+  border:1px solid var(--border-hi);background:rgba(248,205,32,.06);display:inline-flex;align-items:center;gap:7px;transition:color .2s,border-color .2s,background .2s}
+.lang-btn:hover{color:#fef7db;border-color:rgba(248,205,32,.45);background:rgba(248,205,32,.12)}
+
+/* Fields */
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:600;color:var(--text-2)}
+.field input,.field select{height:44px;padding:0 14px;border-radius:var(--r-sm);
+  background:var(--bg-elev);border:1px solid var(--border-hi);color:var(--text);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus{border-color:#f8cd20;box-shadow:0 0 0 3px var(--glow-soft)}
+.field input:read-only{opacity:.65;background:rgba(248,205,32,.04)}
+.field input::placeholder{color:var(--text-3)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.err{color:var(--bad);font-size:12.5px;margin-top:8px;min-height:1.2em}
+.hint{color:var(--text-2);font-size:13px;margin-bottom:14px}
+.hint b{color:#fef1bf;font-weight:600}
+
+/* Surfaces */
+.card{background:linear-gradient(180deg,rgba(248,205,32,.04),transparent 60%),var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-lg);padding:20px 22px;
+  box-shadow:0 14px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,209,26,.06)}
+
+/* ════════ LANDING (تركماني ستور) ════════ */
+#view-landing{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.land-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;background:rgba(16,14,8,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)}
+.land-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.land-logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--brand);color:#19160c;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.03em;
+  box-shadow:0 0 0 1px rgba(248,205,32,.45),0 0 26px rgba(248,205,32,.4)}
+.land-brand h2{font-family:var(--display);font-size:17px;font-weight:800;letter-spacing:.06em;white-space:nowrap;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.land-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+
+.land-body{width:100%;max-width:1080px;margin:0 auto;padding:26px 18px 48px;flex:1}
+.land-hero{padding:14px 0 30px;border-bottom:1px solid var(--border);margin-bottom:26px;position:relative}
+.land-hero-badge{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;margin-bottom:22px;
+  background:var(--brand);color:#19160c;font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04em;
+  box-shadow:0 0 0 1px rgba(248,205,32,.5),0 0 46px rgba(248,205,32,.5)}
+.land-hero h1{font-family:var(--display);font-size:clamp(34px,8vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.02em;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(248,205,32,.35))}
+.land-hero .tagline{font-family:var(--display);font-size:clamp(16px,4.4vw,20px);font-weight:700;margin-top:10px;color:#fef8e0}
+.land-hero p.lead{color:var(--text-2);font-size:14.5px;line-height:1.85;margin-top:14px;max-width:620px}
+.land-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.land-cta .btn{height:48px;padding:0 22px;font-size:14px;border-radius:13px;flex:1 1 auto;min-width:170px}
+
+.land-feature{padding:22px 0;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:flex-start}
+.land-feature:last-of-type{border-bottom:0}
+.land-feature .sq{width:11px;height:11px;border-radius:4px;flex-shrink:0;margin-top:8px;
+  background:var(--brand);box-shadow:0 0 14px rgba(248,205,32,.75)}
+.land-feature h3{font-family:var(--display);font-size:20px;font-weight:800;color:#fef8e0;margin-bottom:8px;line-height:1.25}
+.land-feature p{color:var(--text-2);font-size:14px;line-height:1.85}
+
+.land-team-title{display:flex;align-items:center;gap:14px;padding:22px 0 16px}
+.land-team-title .sq{width:11px;height:11px;border-radius:4px;flex-shrink:0;
+  background:var(--brand);box-shadow:0 0 14px rgba(248,205,32,.75)}
+.land-team-title h3{font-family:var(--display);font-size:20px;font-weight:800;color:#fef8e0}
+
+.land-person{background:linear-gradient(180deg,rgba(248,205,32,.08),rgba(248,205,32,.02));
+  border:1px solid var(--border-hi);border-radius:18px;padding:18px 20px;margin-bottom:12px;
+  transition:border-color .25s,box-shadow .25s}
+.land-person:hover{border-color:rgba(248,205,32,.45);box-shadow:0 0 32px rgba(248,205,32,.14)}
+.land-person .nm{font-family:var(--display);font-size:19px;font-weight:800;color:#fef8e0}
+.land-person .rl{font-size:13px;color:var(--text-3);margin-top:3px}
+.land-person a{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-weight:700;font-size:13.5px;
+  color:#fde893;text-decoration:none;transition:color .2s}
+.land-person a:hover{color:#fef7db}
+
+.land-join-wrap{padding:26px 0 4px}
+.land-join{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;
+  border-radius:14px;font-family:var(--display);font-weight:800;font-size:15.5px;letter-spacing:.06em;color:#19160c;
+  background:var(--brand);box-shadow:0 8px 30px rgba(248,205,32,.4),inset 0 1px 0 rgba(255,255,255,.45);
+  text-decoration:none;transition:transform .15s,box-shadow .25s}
+.land-join:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(248,205,32,.55),inset 0 1px 0 rgba(255,255,255,.55)}
+
+.land-foot{border-top:1px solid var(--border);padding-top:18px;margin-top:26px}
+.land-foot p{color:var(--text-3);font-size:13px;margin-bottom:12px}
+.land-foot p b{color:#fef1bf;font-weight:700}
+.land-foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.land-foot-links a{font-size:13.5px;font-weight:700;color:#fef7db;text-decoration:none;transition:color .2s}
+.land-foot-links a:hover{color:#fde893}
+
+/* Login */
+#view-login{position:relative;z-index:1;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-wrap{width:100%;max-width:420px}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{width:100%;padding-inline-end:46px}
+.pw-eye{position:absolute;top:50%;inset-inline-end:6px;transform:translateY(-50%);width:36px;height:36px;border-radius:9px;
+  display:grid;place-items:center;color:#c8bc8a;transition:color .2s,background .2s;padding:0;line-height:0;z-index:2}
+.pw-eye:hover{color:#fef1bf;background:rgba(248,205,32,.12)}
+.pw-eye svg{display:block;pointer-events:none}
+.pw-wrap input::-ms-reveal,.pw-wrap input::-ms-clear{display:none}
+.pw-wrap input::-webkit-credentials-auto-fill-button{visibility:hidden;display:none!important;pointer-events:none}
+.topbar{width:100%;flex-wrap:wrap;row-gap:10px}
+.topbar-main{min-width:0;flex:1 1 auto}
+.topbar-main > div:last-child{min-width:0}
+.topbar h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-actions{flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.account-menu{z-index:60}
+@media(max-width:420px){.topbar-actions .btn-sm span[data-i18n]{font-size:12px}}
+.login-card{width:100%;position:relative;border-radius:var(--r-lg);padding:34px 30px 28px;
+  background:linear-gradient(180deg,#2b2615,#16130a 70%);
+  border:1px solid var(--border-hi);box-shadow:var(--shadow),0 0 0 1px rgba(248,205,32,.08);display:flex;flex-direction:column;overflow:hidden}
+.login-card::before{content:"";position:absolute;top:-90px;left:50%;transform:translateX(-50%);width:280px;height:180px;
+  background:radial-gradient(closest-side,rgba(248,205,32,.28),transparent);pointer-events:none}
+.login-top{display:flex;justify-content:space-between;align-items:center;gap:8px;position:relative;z-index:1;margin-bottom:6px}
+.login-card .brand{text-align:center;margin-bottom:22px;position:relative;z-index:1;padding-bottom:20px}
+.login-card .brand::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:130px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(248,205,32,.8),transparent);box-shadow:0 0 14px rgba(248,205,32,.5)}
+.brand-mark{width:56px;height:56px;border-radius:16px;display:inline-grid;place-items:center;background:var(--brand);color:#19160c;font-size:22px;margin-bottom:14px;
+  box-shadow:0 0 0 1px rgba(248,205,32,.4),0 0 40px rgba(248,205,32,.4)}
+.login-card .brand h1{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:.05em;line-height:1.25;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 22px rgba(248,205,32,.35))}
+.login-card .brand p{color:var(--text-2);font-size:13px;margin-top:6px}
+.login-card .note{text-align:center;color:var(--text-3);font-size:12px;margin-bottom:18px;position:relative;z-index:1}
+.login-card form{position:relative;z-index:1}
+.login-buy{margin-top:auto;padding-top:18px;border-top:1px solid var(--border);text-align:center;position:relative;z-index:1}
+.login-buy p{color:var(--text-2);font-size:13px;margin-bottom:10px}
+.login-back{height:32px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:var(--text-2);
+  border:1px solid var(--border-hi);background:rgba(248,205,32,.06);display:inline-flex;align-items:center;gap:7px;text-decoration:none;transition:color .2s,border-color .2s,background .2s}
+.login-back:hover{color:#fef7db;border-color:rgba(248,205,32,.45);background:rgba(248,205,32,.12)}
+
+/* App shell */
+#view-app{position:relative;z-index:1;min-height:100vh}
+.shell{max-width:1200px;margin:0 auto;padding:16px 16px 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin-bottom:20px;
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border-hi);border-radius:var(--r-lg);position:sticky;top:12px;z-index:40;
+  box-shadow:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,209,26,.08)}
+.topbar-main{display:flex;align-items:center;gap:12px;min-width:0}
+.topbar-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;background:var(--brand);color:#19160c;font-size:16px;
+  box-shadow:0 0 0 1px rgba(248,205,32,.4),0 0 30px rgba(248,205,32,.35)}
+.topbar h2{font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2;background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar .sub{font-size:12px;color:var(--text-2);margin-top:1px}
+.topbar-actions{position:relative;display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sidebar-toggle{display:none;width:38px;height:38px;border-radius:10px;align-items:center;justify-content:center;background:var(--surface-2);border:1px solid var(--border-hi);color:var(--text)}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(10,9,5,.7);z-index:45;backdrop-filter:blur(4px)}
+.sidebar-overlay.open{display:block}
+
+/* Layout */
+.app-layout{display:flex;gap:18px;align-items:flex-start}
+.sidebar{width:226px;flex-shrink:0;position:sticky;top:90px;
+  background:linear-gradient(180deg,rgba(248,205,32,.05),transparent 40%),var(--surface);
+  border:1px solid var(--border);border-radius:var(--r-lg);padding:10px;z-index:30;
+  box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px}
+.sidebar-item{width:100%;height:44px;padding:0 14px;border-radius:12px;font-weight:600;font-size:13.5px;color:var(--text-2);
+  display:flex;align-items:center;gap:12px;justify-content:flex-start;transition:background .2s,color .2s,box-shadow .2s;text-align:start}
+.sidebar-item i{width:18px;text-align:center;font-size:14px;transition:color .2s}
+.sidebar-item:hover{color:var(--text);background:var(--surface-2)}
+.sidebar-item.active{background:linear-gradient(90deg,rgba(248,205,32,.22),rgba(243,202,38,.06));color:#fef8e0;
+  box-shadow:inset 3px 0 0 #f8cd20,0 0 26px rgba(248,205,32,.14)}
+.sidebar-item.active i{color:#fde893}
+.main-content{flex:1;min-width:0}
+@media(max-width:860px){
+  .sidebar-toggle{display:inline-flex}
+  .app-layout{position:relative}
+  .sidebar{position:fixed;top:0;right:0;bottom:0;width:min(280px,86vw);border-radius:0;border:none;border-left:1px solid var(--border-hi);
+    padding:18px 12px;transform:translateX(105%);transition:transform .22s ease;z-index:50;background:var(--bg-elev);overflow-y:auto}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-nav{margin-top:12px}
+  html[dir=ltr] .sidebar{right:auto;left:0;border-left:none;border-right:1px solid var(--border-hi);transform:translateX(-105%)}
+  html[dir=ltr] .sidebar.open{transform:translateX(0)}
+}
+.account-menu{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;z-index:50;
+  background:var(--surface-2);border:1px solid var(--border-hi);
+  border-radius:var(--r);box-shadow:var(--shadow);padding:8px;overflow:hidden}
+html[dir=ltr] .account-menu{left:auto;right:0}
+.account-identity{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.account-avatar{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(248,205,32,.14);color:#fde893}
+.account-identity small{display:block;font-size:11px;color:var(--text-3)}
+.account-identity b{font-size:13px;color:#fef7db}
+.account-menu button{width:100%;justify-content:flex-start;height:38px;border-radius:9px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:linear-gradient(180deg,rgba(248,205,32,.05),transparent 70%),var(--surface);
+  border:1px solid var(--border);border-radius:var(--r);padding:16px 18px;position:relative;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(248,205,32,.04)}
+.stat::after{content:"";position:absolute;bottom:0;right:0;left:0;height:2px;
+  background:linear-gradient(90deg,transparent,#f8cd20,transparent);box-shadow:0 0 14px rgba(248,205,32,.4)}
+.stat .k{font-size:11.5px;color:var(--text-3);font-weight:600;margin-bottom:6px}
+.stat .v{font-size:24px;font-weight:700;font-family:var(--display);letter-spacing:-.02em;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .v.sm{font-size:19px}
+.stat .v.ok{background:linear-gradient(180deg,#bbf7d0,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Sections */
+.section{display:none}
+.section.active{display:block;animation:fadeUp .3s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h3{font-family:var(--display);font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head h3 i{color:#fde893;-webkit-text-fill-color:#fde893}
+
+/* Gained-glory strip */
+.glory-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:20px 22px;margin-bottom:18px;border-radius:var(--r-lg);position:relative;overflow:hidden;
+  background:linear-gradient(120deg,rgba(248,205,32,.14),transparent 60%),var(--surface);
+  border:1px solid rgba(248,205,32,.28);
+  box-shadow:0 0 60px rgba(248,205,32,.12),inset 0 1px 0 rgba(255,209,26,.1)}
+.glory-strip::before{content:"";position:absolute;top:-60%;left:-10%;width:50%;height:220%;
+  background:radial-gradient(closest-side,rgba(248,205,32,.18),transparent);pointer-events:none}
+.glory-strip .lbl{font-size:12px;color:var(--text-2);font-weight:600;position:relative}
+.glory-strip .big{font-family:var(--display);font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:4px;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(248,205,32,.4));position:relative}
+.glory-strip .aside{font-size:12.5px;color:var(--text-3);position:relative;text-align:start}
+.glory-strip .aside b{color:#fef1bf;font-weight:700}
+
+/* Cards */
+.clan-card,.team-card,.user-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:14px;
+  transition:border-color .25s,box-shadow .25s,transform .25s}
+.clan-card:hover,.team-card:hover{border-color:rgba(248,205,32,.38);
+  box-shadow:0 0 34px rgba(248,205,32,.12),0 10px 30px rgba(0,0,0,.3)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card-title{font-weight:700;font-size:15.5px;font-family:var(--display);color:#fef8e0}
+.card-meta{font-size:12px;color:var(--text-3);margin-top:3px}
+.badge{height:24px;padding:0 10px;border-radius:999px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(74,222,128,.12);color:#86efac;border:1px solid rgba(74,222,128,.32);white-space:nowrap}
+.badge.off{background:var(--bad-soft);color:#fda4af;border-color:rgba(251,113,133,.32)}
+.badge.idle{background:var(--surface-3);color:var(--text-3);border-color:var(--border)}
+.badge .pulse{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.65)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+
+/* Squad hero */
+.glory-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;margin-bottom:12px;
+  background:linear-gradient(135deg,rgba(248,205,32,.16),rgba(243,202,38,.06));
+  border:1px solid rgba(248,205,32,.28);
+  box-shadow:inset 0 1px 0 rgba(255,209,26,.12),0 0 30px rgba(248,205,32,.1)}
+.glory-hero .k{font-size:11.5px;color:var(--text-2);font-weight:600}
+.glory-hero .v{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(248,205,32,.42))}
+.glory-hero .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--brand);color:#19160c;font-size:18px;flex-shrink:0;
+  box-shadow:0 0 0 1px rgba(248,205,32,.45),0 0 26px rgba(248,205,32,.4)}
+
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.metric{background:var(--bg-elev);border:1px solid var(--border);border-radius:11px;padding:10px 12px}
+.metric .k{font-size:10.5px;color:var(--text-3);margin-bottom:2px}
+.metric .v{font-size:15px;font-weight:700;color:#fef8e0}
+.metric .v.ok{color:#86efac}
+.progress-bar{height:7px;background:var(--bg-elev);border-radius:999px;overflow:hidden;margin:12px 0 4px;border:1px solid var(--border)}
+.progress-bar > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#f8cd20,#f3ca26,#fce484);box-shadow:0 0 14px rgba(248,205,32,.6);transition:width .5s}
+.bots{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.bot-chip{height:26px;padding:0 10px;border-radius:8px;font-size:11px;font-weight:600;background:var(--surface-3);border:1px solid var(--border);
+  color:var(--text-2);display:inline-flex;align-items:center;gap:5px}
+.bot-chip.on{color:#fef1bf;border-color:rgba(248,205,32,.45);box-shadow:0 0 14px rgba(248,205,32,.16)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.empty{text-align:center;padding:40px 16px;color:var(--text-3)}
+.empty i{display:block;font-size:28px;margin-bottom:12px;opacity:.55;color:#fde893}
+.search-bar{position:relative;margin-bottom:14px}
+.search-bar input{width:100%;height:44px;padding:0 42px 0 14px;border-radius:var(--r-sm);background:var(--bg-elev);border:1px solid var(--border-hi)}
+html[dir=ltr] .search-bar input{padding:0 14px 0 42px}
+.search-bar i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3)}
+html[dir=ltr] .search-bar i{left:auto;right:14px}
+.uplock{background:rgba(248,205,32,.06);border:1px solid rgba(248,205,32,.28);border-radius:var(--r);padding:18px;text-align:center;margin-top:12px}
+.uplock p{color:var(--text-2);font-size:13px;margin-bottom:12px}
+
+/* Modal */
+.backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(10,9,5,.78);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:16px}
+.modal{width:100%;max-width:400px;background:linear-gradient(180deg,#2b2615,#1c190e);
+  border:1px solid var(--border-hi);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow);animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.modal-head h3{font-family:var(--display);font-size:17px;font-weight:700;display:flex;align-items:center;gap:10px;color:#fef8e0}
+.modal-head h3 i{color:#fde893}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.modal-msg{color:var(--text-2);font-size:13.5px;margin-bottom:14px;line-height:1.7}
+
+/* Toasts */
+.toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;width:min(360px,92vw);pointer-events:none}
+.toast{pointer-events:auto;padding:12px 16px;border-radius:var(--r-sm);font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow);background:var(--surface-2);border:1px solid var(--border-hi);animation:toastIn .25s ease}
+.toast.ok{border-color:rgba(74,222,128,.45);color:#bbf7d0}
+.toast.ok i{color:#4ade80}
+.toast.err{border-color:rgba(251,113,133,.45);color:#fecdd3}
+.toast.err i{color:#fb7185}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ── IDs & copy ── */
+.id-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.id-lbl{font-size:11px;color:var(--text-3);font-weight:600}
+.id-val{font-family:var(--display);font-size:12.5px;font-weight:600;letter-spacing:.05em;color:#fef7db;direction:ltr;unicode-bidi:isolate;
+  background:rgba(248,205,32,.08);border:1px solid var(--border);padding:2px 9px;border-radius:7px;user-select:all}
+.copy-btn{height:26px;padding:0 9px;border-radius:8px;font-size:11px;font-weight:600;color:var(--text-2);
+  border:1px solid var(--border-hi);background:rgba(248,205,32,.05);display:inline-flex;align-items:center;gap:5px;transition:color .2s,border-color .2s,background .2s;white-space:nowrap}
+.copy-btn:hover{color:#fef1bf;border-color:rgba(248,205,32,.5);background:rgba(248,205,32,.12)}
+.p-head{font-size:11.5px;color:var(--text-3);font-weight:600;margin:12px 0 8px}
+.player-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.player-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:11px;background:var(--bg-elev);border:1px solid var(--border)}
+.player-row.on{border-color:rgba(248,205,32,.38);background:rgba(248,205,32,.05)}
+.p-dot{width:7px;height:7px;border-radius:50%;background:var(--text-3);flex-shrink:0}
+.player-row.on .p-dot{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7)}
+.p-name{flex:1 1 90px;min-width:0;font-size:13px;font-weight:700;color:#fef8e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.p-na{font-size:11px;color:var(--text-3)}
+
+/* ── تنسيق احترافي: الكلان ── */
+.clan-card .card-title{font-size:18px;letter-spacing:.01em}
+.clan-card .card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.clan-card .card-meta::before{content:none}
+
+/* كتلة معرف الكلان القابل للنسخ */
+.id-row{justify-content:space-between;gap:10px;padding:9px 11px;border-radius:12px;
+  background:linear-gradient(90deg,rgba(248,205,32,.10),rgba(248,205,32,.02));border:1px solid rgba(248,205,32,.22)}
+.id-row .id-lbl{font-size:11.5px;color:var(--text-2);letter-spacing:.02em}
+.id-row .id-val{font-size:15px;padding:4px 12px;background:rgba(0,0,0,.35);border-color:rgba(248,205,32,.25);
+  box-shadow:inset 0 0 12px rgba(248,205,32,.08)}
+.id-row .copy-btn{height:32px;padding:0 12px;font-size:12px;border-color:rgba(248,205,32,.4);color:#fef7db}
+.id-row .copy-btn:hover{background:rgba(248,205,32,.14)}
+.id-row .copy-btn:active{transform:scale(.97)}
+
+/* قائمة اللاعبين: عمودين على الشاشات الواسعة */
+.player-row{padding:10px 12px;gap:10px}
+.player-row .p-name{font-size:13.5px}
+.player-row .id-val{font-size:12px}
+@media (min-width:620px){
+  .player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+
+/* ── تعديلات: شريط مصغر + صف لاعب مرتب ── */
+.mini-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;margin-bottom:14px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(248,205,32,.1),transparent 70%),var(--surface);
+  border:1px solid var(--border-hi)}
+.ms-item{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ms-k{font-size:11px;color:var(--text-3);font-weight:600}
+.ms-item b{font-size:14px;font-weight:700;color:#fef8e0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.ms-gold{font-family:var(--display);font-size:17px!important;letter-spacing:-.01em;
+  background:var(--brand-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.player-row{flex-direction:column;align-items:stretch;gap:8px}
+.pr-top{display:flex;align-items:center;gap:8px;min-width:0}
+.pr-id{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr-id .id-val{cursor:pointer;font-size:13px;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pr-id .copy-btn{height:32px;padding:0 12px;font-size:12px;flex-shrink:0;color:#fef7db;border-color:rgba(248,205,32,.4)}
+.pr-id .copy-btn:hover{background:rgba(248,205,32,.14)}
+
+/* ── ترتيب الأزرار: شبكة منظمة وأحجام متناسقة ── */
+.team-card .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.team-card .actions > .btn{width:100%;height:40px;font-size:13px}
+.team-card .actions > .btn:only-child{grid-column:1 / -1}
+
+.user-card .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.user-card .actions > .btn{width:100%;height:38px;font-size:12.5px;justify-content:center}
+.user-card .actions > .btn:last-child{grid-column:1 / -1;opacity:.85}
+.user-card .actions > .btn:last-child:hover{opacity:1}
+.user-card .actions > .btn:first-child{grid-column:1 / -1}
+
+.card-head .actions{margin-top:0}
+.section-head .btn{flex-shrink:0}
+
+/* أزرار أكبر وأسهل للمس على الجوال */
+@media (max-width:560px){
+  .btn-sm{height:38px;font-size:13px}
+  .section-head{align-items:stretch}
+  .section-head h3{flex:1 1 100%}
+}
+
+/* تماسك عام للشريط والبطاقات */
+.clan-card,.team-card,.user-card{position:relative}
+.team-card .card-head{margin-bottom:12px}
+h1,h2,h3,.nm,.land-logo{letter-spacing:0!important}
+</style>
+</head>
+<body>
+
+<!-- ════════ LANDING — تركماني ستور ════════ -->
+<section id="view-landing">
+  <header class="land-nav">
+    <div class="land-brand">
+      <span class="land-logo">ت</span>
+      <h2>تركماني ستور</h2>
+    </div>
+    <div class="land-actions">
+      <button type="button" class="lang-btn" data-lang-toggle><i class="fa-solid fa-globe"></i><span data-i18n="lang_toggle">English</span></button>
+      <button type="button" class="btn btn-primary btn-sm" id="land-signin"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="land_signin">Sign In</span></button>
+    </div>
+  </header>
+
+  <div class="land-body">
+    <div class="land-hero">
+      <div class="land-hero-badge">A</div>
+      <h1 data-i18n="land_title">تركماني ستور</h1>
+      <div class="tagline" data-i18n="land_tagline">Free Fire guild bots, launched in seconds.</div>
+      <p class="lead" data-i18n="land_lead">تركماني ستور runs your Free Fire guild for you. Launch a squad of automated bots that join your clan, play ranked Battle Royale matches and push your guild glory up — while you watch it live from your dashboard.</p>
+      <div class="land-cta">
+        <button type="button" class="btn btn-primary" id="land-start"><i class="fa-solid fa-rocket"></i> <span data-i18n="land_start">Start تركماني ستور</span></button>
+        <button type="button" class="btn btn-secondary" id="land-signin2"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="land_signin">Sign In</span></button>
+      </div>
+    </div>
+
+    <div class="land-feature">
+      <span class="sq"></span>
+      <div>
+        <h3 data-i18n="land_f1_t">What is تركماني ستور?</h3>
+        <p data-i18n="land_f1_d">تركماني ستور is a control panel for Free Fire guilds. Create an account, add your clan, and launch a squad of bots that plays ranked matches for your guild.</p>
+      </div>
+    </div>
+
+    <div class="land-feature">
+      <span class="sq"></span>
+      <div>
+        <h3 data-i18n="land_f2_t">Launch guilds fast</h3>
+        <p data-i18n="land_f2_d">Pick your region, enter your clan ID, choose your squad size and press Launch. Your bots join the guild and start matchmaking in minutes.</p>
+      </div>
+    </div>
+
+    <div class="land-feature">
+      <span class="sq"></span>
+      <div>
+        <h3 data-i18n="land_f3_t">Bots that play for you</h3>
+        <p data-i18n="land_f3_d">Every bot plays real ranked matches and earns glory for your guild. Watch them live from your dashboard: matches played, glory earned and squad status.</p>
+      </div>
+    </div>
+
+    <div class="land-feature">
+      <span class="sq"></span>
+      <div>
+        <h3 data-i18n="land_f4_t">Free to start</h3>
+        <p data-i18n="land_f4_d">Create a free account and claim gift codes for free credits. One credit launches one bot — no card, no subscription.</p>
+      </div>
+    </div>
+
+    <div class="land-team-title">
+      <span class="sq"></span>
+      <h3 data-i18n="land_built">Built by تركماني ستور</h3>
+    </div>
+
+    <div class="land-person">
+      <div class="nm">تركماني ستور</div>
+      <div class="rl" data-i18n="land_founder">Founder &amp; Developer</div>
+      <a href="https://t.me/m_m_m_m_m_m_m_q" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram</a>
+    </div>
+
+    <div class="land-join-wrap">
+      <a class="land-join" href="https://t.me/m_m_m_m_m_m_m_q" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-telegram"></i> <span data-i18n="land_join">انضمام إلى شانل</span>
+      </a>
+    </div>
+
+    <div class="land-foot">
+      <p><b>تركماني ستور</b> — <span data-i18n="land_foot_by">by تركماني ستور</span></p>
+      <div class="land-foot-links">
+        <a href="#" data-i18n="land_privacy">Privacy</a>
+        <a href="#" data-i18n="land_about">About</a>
+        <a href="https://t.me/m_m_m_m_m_m_m_q" target="_blank" rel="noopener noreferrer" data-i18n="land_contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ LOGIN ════════ -->
+<section id="view-login" class="hidden">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-top">
+        <button type="button" class="lang-btn" data-lang-toggle><i class="fa-solid fa-globe"></i><span data-i18n="lang_toggle">English</span></button>
+      </div>
+      <div class="brand">
+        <h1>تركماني ستور</h1>
+      </div>
+      <form id="login-form" autocomplete="on">
+        <div class="field">
+          <label for="login-user" data-i18n="username">اسم المستخدم</label>
+          <input id="login-user" name="username" autocomplete="username" required maxlength="32">
+        </div>
+        <div class="field">
+          <label for="login-pass" data-i18n="password">كلمة المرور</label>
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" required maxlength="128">
+        </div>
+
+        <!-- CAPTCHA -->
+        <div class="field">
+          <label for="login-captcha" data-i18n="captcha_label">رمز التحقق</label>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span id="captcha-question" style="font-family:var(--display);font-weight:700;font-size:18px;color:#fef1bf;background:rgba(248,205,32,.12);padding:8px 16px;border-radius:10px;border:1px solid var(--border-hi);min-width:90px;text-align:center;user-select:none">—</span>
+            <button type="button" class="btn btn-ghost btn-icon btn-sm" id="captcha-refresh" aria-label="new captcha" title="New"><i class="fa-solid fa-rotate"></i></button>
+            <input id="login-captcha" name="captcha" type="text" inputmode="numeric" autocomplete="off" maxlength="4" required style="flex:1;min-width:100px" data-i18n-ph="captcha_ph" placeholder="أدخل الناتج">
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="login-btn" type="submit">
+          <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="login_btn">دخول</span>
+          <span class="btn-spin"></span>
+        </button>
+        <div class="err" id="login-err" role="alert"></div>
+      </form>
+      <div class="login-buy">
+        <p data-i18n="buy_text">ترغب بالحصول على حساب؟ تواصل مع المطوّر</p>
+        <a class="btn btn-telegram btn-block" href="https://t.me/m_m_m_m_m_m_m_q" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-telegram"></i> <span data-i18n="contact_dev">تواصل مع المطوّر</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ APP ════════ -->
+<section id="view-app" class="hidden">
+  <div class="shell">
+
+    <header class="topbar">
+      <div class="topbar-main">
+        <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="menu"><i class="fa-solid fa-bars"></i></button>
+        <div>
+          <h2 id="top-title">—</h2>
+          <div class="sub" id="top-sub">—</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" class="lang-btn" data-lang-toggle><i class="fa-solid fa-globe"></i><span data-i18n="lang_toggle">English</span></button>
+        <button class="btn btn-secondary btn-sm" id="account-toggle" aria-expanded="false" aria-haspopup="true">
+          <i class="fa-solid fa-user-circle"></i> <span data-i18n="account">حسابي</span> <i class="fa-solid fa-chevron-down" style="font-size:10px"></i>
+        </button>
+        <div class="account-menu hidden" id="account-menu" role="menu">
+          <div class="account-identity">
+            <span class="account-avatar"><i class="fa-solid fa-user"></i></span>
+            <span><small data-i18n="current_account">أنت مسجّل بحساب</small><b id="account-name">—</b></span>
+          </div>
+          <button class="btn btn-ghost" id="open-pw"><i class="fa-solid fa-key"></i> <span data-i18n="change_pw">تغيير كلمة المرور</span></button>
+          <button class="btn btn-ghost" id="logout-btn" style="color:var(--bad)"><i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">تسجيل الخروج</span></button>
+        </div>
+      </div>
+    </header>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- USER PANEL -->
+    <div id="user-panel" class="hidden">
+      <div class="app-layout">
+        <aside class="sidebar" id="user-sidebar">
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-item active" data-tab="tab-home"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">الرئيسية</span></button>
+            <button type="button" class="sidebar-item" data-tab="tab-clan"><i class="fa-solid fa-shield-halved"></i> <span data-i18n="nav_clans">النقابات</span></button>
+            <button type="button" class="sidebar-item" data-tab="tab-squads"><i class="fa-solid fa-gamepad"></i> <span data-i18n="nav_squads">الفرق</span></button>
+          </nav>
+        </aside>
+        <div class="main-content">
+          <div class="stats">
+            <div class="stat"><div class="k" data-i18n="days_left_stat">الأيام المتبقية</div><div class="v" id="u-days">0</div></div>
+            <div class="stat"><div class="k" data-i18n="squads">الفرق</div><div class="v sm" id="u-squads">0/1</div></div>
+            <div class="stat"><div class="k" data-i18n="clans">النقابات</div><div class="v sm" id="u-clans">0/1</div></div>
+            <div class="stat"><div class="k" data-i18n="status">الحالة</div><div class="v ok sm" data-i18n="active">فعّال</div></div>
+          </div>
+
+          <div class="section active" id="tab-home">
+            <div class="card">
+              <p class="hint" data-i18n-html="home_hint">من تبويب <b>النقابات</b> أضف نقابتك، ومن تبويب <b>الفرق</b> تحكّم بالروبوتات وتابع تقدّمها.</p>
+            </div>
+          </div>
+
+          <div class="section" id="tab-clan">
+            <div id="u-add-clan-card" class="card">
+              <p class="hint" data-i18n-html="clan_hint">أدخل رقم النقابة واختر السيرفر ثم اضغط «تشغيل الفريق». كل فريق يضم <b>4 روبوتات</b>.</p>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="u-clan-input" data-i18n="clan_id">رقم النقابة</label>
+                  <input id="u-clan-input" placeholder="12345678" inputmode="numeric" maxlength="20" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="u-region" data-i18n="server">السيرفر</label>
+                  <select id="u-region">
+                    <option>BD</option><option>IND</option><option>ID</option><option>ME</option>
+                    <option>PK</option><option>VN</option><option>TH</option><option>BR</option><option>NA</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-block" id="u-launch">
+                <i class="fa-solid fa-rocket"></i> <span data-i18n="start_squad">تشغيل الفريق</span>
+                <span class="btn-spin"></span>
+              </button>
+              <div class="err" id="u-err" role="alert"></div>
+            </div>
+            <div class="uplock hidden" id="u-upgrade-lock">
+              <p data-i18n="upgrade_lock">لقد بلغت الحد الأقصى من النقابات المتاحة لك. لزيادة الحد تواصل مع المطوّر.</p>
+              <a class="btn btn-telegram btn-sm" href="https://t.me/m_m_m_m_m_m_m_q" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-telegram"></i> <span data-i18n="contact_dev">تواصل مع المطوّر</span>
+              </a>
+            </div>
+            <div id="u-clan-cards" style="margin-top:14px"></div>
+          </div>
+
+          <div class="section" id="tab-squads">
+            <div class="section-head">
+              <h3><i class="fa-solid fa-gamepad"></i> <span data-i18n="squads_ctrl">الفرق ولوحة التحكم</span></h3>
+              <button class="btn btn-ghost btn-sm" data-refresh="user"><i class="fa-solid fa-rotate"></i> <span data-i18n="refresh">تحديث</span></button>
+            </div>
+            <div id="u-glory-strip"></div>
+            <div id="u-teams"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="admin-panel" class="hidden">
+      <div class="app-layout">
+        <aside class="sidebar" id="admin-sidebar">
+          <nav class="sidebar-nav">
+            <button type="button" class="sidebar-item active" data-tab="tab-a-home"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="nav_home">الرئيسية</span></button>
+            <button type="button" class="sidebar-item" data-tab="tab-create"><i class="fa-solid fa-user-plus"></i> <span data-i18n="create_sub">اشتراك جديد</span></button>
+            <button type="button" class="sidebar-item" data-tab="tab-subs"><i class="fa-solid fa-users"></i> <span data-i18n="subscribers">المشتركون</span></button>
+            <button type="button" class="sidebar-item" data-tab="tab-teams"><i class="fa-solid fa-layer-group"></i> <span data-i18n="all_teams">كل الفرق</span></button>
+          </nav>
+        </aside>
+        <div class="main-content">
+          <div class="stats">
+            <div class="stat"><div class="k" data-i18n="total_users">إجمالي المستخدمين</div><div class="v" id="a-users">0</div></div>
+            <div class="stat"><div class="k" data-i18n="active_users">المستخدمون الفعّالون</div><div class="v ok sm" id="a-active">0</div></div>
+            <div class="stat"><div class="k" data-i18n="squads">الفرق</div><div class="v sm" id="a-squads">0</div></div>
+            <div class="stat"><div class="k" data-i18n="bots_online">الروبوتات المتصلة</div><div class="v sm" id="a-bots">0</div></div>
+          </div>
+
+          <div class="section active" id="tab-a-home">
+            <div class="card">
+              <p class="hint" style="margin-bottom:0" data-i18n="admin_hint">استخدم القائمة الجانبية لإدارة الاشتراكات والمستخدمين والفرق.</p>
+            </div>
+          </div>
+
+          <div class="section" id="tab-create">
+            <div class="card">
+              <div class="section-head"><h3><i class="fa-solid fa-user-plus"></i> <span data-i18n="new_sub">إنشاء اشتراك جديد</span></h3></div>
+              <div class="form-grid">
+                <div class="field"><label for="nu-user" data-i18n="username">اسم المستخدم</label><input id="nu-user" autocomplete="off" maxlength="32"></div>
+                <div class="field"><label for="nu-pass" data-i18n="password">كلمة المرور</label><input id="nu-pass" type="password" autocomplete="new-password" maxlength="128"></div>
+                <div class="field"><label for="nu-days" data-i18n="days_sub">مدة الاشتراك (بالأيام)</label><input id="nu-days" type="number" min="1" max="365" value="30"></div>
+                <div class="field"><label for="nu-squads" data-i18n="squads_count">عدد الفرق</label><input id="nu-squads" type="number" min="1" max="50" value="1"></div>
+                <div class="field"><label for="nu-clans" data-i18n="clans_count">عدد النقابات</label><input id="nu-clans" type="number" min="1" max="50" value="1"></div>
+                <div class="field"><label for="nu-sessions" data-i18n="max_sessions">عدد الروبوتات المسموح بها (1–30)</label><input id="nu-sessions" type="number" min="1" max="30" value="1"></div>
+              </div>
+              <button class="btn btn-primary btn-block" id="a-create-btn">
+                <i class="fa-solid fa-check"></i> <span data-i18n="create_account">إنشاء الحساب</span>
+                <span class="btn-spin"></span>
+              </button>
+              <div class="err" id="a-err" role="alert"></div>
+            </div>
+          </div>
+
+          <div class="section" id="tab-subs">
+            <div class="section-head">
+              <h3><i class="fa-solid fa-users"></i> <span data-i18n="subscribers">المشتركون</span></h3>
+              <button class="btn btn-ghost btn-sm" data-refresh="admin"><i class="fa-solid fa-rotate"></i> <span data-i18n="refresh">تحديث</span></button>
+            </div>
+            <div class="search-bar">
+              <input id="a-search" data-i18n-ph="search_ph" placeholder="ابحث باسم المستخدم…" autocomplete="off">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div id="a-users-list"></div>
+          </div>
+
+          <div class="section" id="tab-teams">
+            <div class="section-head">
+              <h3><i class="fa-solid fa-layer-group"></i> <span data-i18n="all_teams">كل الفرق</span></h3>
+              <button class="btn btn-ghost btn-sm" data-refresh="admin"><i class="fa-solid fa-rotate"></i> <span data-i18n="refresh">تحديث</span></button>
+            </div>
+            <div id="a-teams"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Password modal -->
+<div id="pw-modal" class="backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3><i class="fa-solid fa-key"></i> <span data-i18n="change_pw">تغيير كلمة المرور</span></h3>
+      <button class="btn btn-ghost btn-icon btn-sm" data-close="pw-modal" aria-label="close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="field"><label for="pw-old" data-i18n="current">الحالية</label><input id="pw-old" type="password" autocomplete="current-password" maxlength="128"></div>
+    <div class="field"><label for="pw-new" data-i18n="new">الجديدة</label><input id="pw-new" type="password" data-i18n-ph="pw_ph" placeholder="8 أحرف على الأقل" autocomplete="new-password" maxlength="128"></div>
+    <div class="field"><label for="pw-new2" data-i18n="confirm_new">أعد كتابة الجديدة</label><input id="pw-new2" type="password" autocomplete="new-password" maxlength="128"></div>
+    <div class="err" id="pw-err" role="alert"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" data-close="pw-modal"><span data-i18n="cancel">إلغاء</span></button>
+      <button class="btn btn-primary" id="pw-btn">
+        <i class="fa-solid fa-lock"></i> <span data-i18n="save">حفظ</span> <span class="btn-spin"></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm / input modal -->
+<div id="app-modal" class="backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="app-modal-title"><i class="fa-solid fa-circle-question"></i> <span data-i18n="confirm">تأكيد</span></h3>
+      <button class="btn btn-ghost btn-icon btn-sm" data-modal-cancel aria-label="close"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="modal-msg" id="app-modal-msg"></p>
+    <div id="app-modal-input-wrap" class="field hidden">
+      <label id="app-modal-input-label" for="app-modal-input"></label>
+      <input id="app-modal-input" autocomplete="off">
+    </div>
+    <div class="err" id="app-modal-err" role="alert"></div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" data-modal-cancel><span data-i18n="cancel">إلغاء</span></button>
+      <button class="btn btn-primary" id="app-modal-ok"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const MIN_PW = 8;
+  const DEV_TG = 'https://t.me/m_m_m_m_m_m_m_q';
+  const CHANNEL_TG = 'https://t.me/m_m_m_m_m_m_m_q';
+
+  /* ── Translations ── */
+  const DICT = {
+    ar: {
+      lang_toggle: 'English',
+      login_sub: 'منصّة رفع المجد — Rank BR',
+      accounts_note: 'الحسابات تُصدَر من الإدارة فقط',
+      username: 'اسم المستخدم', password: 'كلمة المرور',
+      login_btn: 'دخول', buy_text: 'ترغب بالحصول على حساب؟ تواصل مع المطوّر', contact_dev: 'تواصل مع المطوّر',
+      captcha_label: 'رمز التحقق', captcha_ph: 'أدخل الناتج',
+      captcha_wrong: 'رمز التحقق غير صحيح، حاول مرة أخرى',
+      my_dash: 'لوحة التحكم', admin_dash: 'لوحة الإدارة', full_access: 'صلاحيات كاملة', days_left: 'متبقٍّ {n} يوم',
+      account: 'حسابي', current_account: 'أنت مسجّل بحساب', change_pw: 'تغيير كلمة المرور', logout: 'تسجيل الخروج',
+      nav_home: 'الرئيسية', nav_clans: 'النقابات', nav_squads: 'الفرق',
+      days_left_stat: 'الأيام المتبقية', squads: 'الفرق', clans: 'النقابات', status: 'الحالة', active: 'فعّال',
+      home_hint: 'من تبويب <b>النقابات</b> أضف نقابتك، ومن تبويب <b>الفرق</b> تحكّم بالروبوتات وتابع تقدّمها.',
+      clan_hint: 'أدخل رقم النقابة واختر السيرفر ثم اضغط «تشغيل الفريق». كل فريق يضم <b>4 روبوتات</b>.',
+      clan_id: 'رقم النقابة', server: 'السيرفر', start_squad: 'تشغيل الفريق',
+      upgrade_lock: 'لقد بلغت الحد الأقصى من النقابات المتاحة لك. لزيادة الحد تواصل مع المطوّر.',
+      squads_ctrl: 'الفرق ولوحة التحكم', refresh: 'تحديث',
+      glory_total: 'مجموع المجد المكتسب من جميع الفرق', active_of: '{a} من {n} فرق تعمل الآن',
+      glory_gained: 'المجد المكتسب', glory_gained_short: 'المجد المكتسب',
+      members: 'الأعضاء', total_glory: 'إجمالي المجد', synced: 'متزامنة',
+      squad: 'فريق', squads_n: '{n} فرق', level: 'المستوى', owner: 'المالك',
+      running: 'يعمل · {n}', stopped: 'متوقّف', played: 'المباريات الملعوبة', active_games: 'المباريات الجارية',
+      connected: '{n} متصل', player: 'لاعب', clan: 'النقابة', default_squad: 'فريق',
+      pause: 'إيقاف', restart: 'إعادة التشغيل', resume: 'تشغيل',
+      loading: 'جارٍ التحميل…', no_teams: 'لا توجد فرق بعد. ابدأ بإضافة نقابتك.', no_teams_admin: 'لا توجد فرق حالياً',
+      total_users: 'إجمالي المستخدمين', active_users: 'المستخدمون الفعّالون', bots_online: 'الروبوتات المتصلة',
+      admin_hint: 'استخدم القائمة الجانبية لإدارة الاشتراكات والمستخدمين والفرق.',
+      create_sub: 'اشتراك جديد', subscribers: 'المشتركون', all_teams: 'كل الفرق',
+      new_sub: 'إنشاء اشتراك جديد', days_sub: 'مدة الاشتراك (بالأيام)', squads_count: 'عدد الفرق', clans_count: 'عدد النقابات',
+      create_account: 'إنشاء الحساب', search_ph: 'ابحث باسم المستخدم…', no_subs: 'لا يوجد مشتركون بعد',
+      active_badge: 'فعّال', suspended: 'موقوف', expired: 'منتهي', days_unit: '{n} يوم',
+      locked_clan: 'النقابة المرتبطة', renew: 'تجديد', enable: 'تفعيل', kick: 'إيقاف', reset_pw: 'كلمة المرور', delete: 'حذف',
+      max_sessions: 'عدد الروبوتات المسموح بها (1–30)', max_sessions_short: 'الروبوتات',
+      sessions: 'الروبوتات', sessions_title: 'تعديل عدد الروبوتات', sessions_msg: 'كم روبوتاً يمكن لحساب {u} تشغيله في الوقت نفسه؟',
+      sessions_input: 'العدد (1–30)', t_sessions_set: 'تم تحديد الحد بـ {n}',
+      current: 'الحالية', new: 'الجديدة', pw_ph: '8 أحرف على الأقل', confirm_new: 'أعد كتابة الجديدة',
+      save: 'حفظ', cancel: 'إلغاء', confirm: 'تأكيد', value: 'القيمة',
+      stop_squad_title: 'إيقاف الفريق', stop_squad_msg: 'هل أنت متأكد من إيقاف هذا الفريق الآن؟',
+      delete_title: 'حذف الحساب', delete_msg: 'سيتم حذف {u} نهائياً ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟',
+      reset_title: 'إعادة تعيين كلمة المرور', reset_msg: 'اكتب كلمة مرور جديدة للمستخدم {u}',
+      new_pw_label: 'كلمة المرور الجديدة (8 أحرف على الأقل)',
+      renew_title: 'تجديد الاشتراك', renew_msg: 'كم يوماً تريد إضافته لاشتراك {u}؟', days_input: 'عدد الأيام (1–365)',
+      squads_title: 'تعديل عدد الفرق', squads_msg: 'الحد الأقصى للفرق لدى {u}',
+      clans_title: 'تعديل عدد النقابات', clans_msg: 'الحد الأقصى للنقابات لدى {u}', count: 'العدد',
+      t_created: 'تم إنشاء الحساب بنجاح', t_kicked: 'تم إيقاف {u} وتسجيل خروجه', t_enabled: 'تم تفعيل {u}',
+      t_deleted: 'تم الحذف بنجاح', t_pw_updated: 'تم تحديث كلمة المرور', t_renewed: 'تم التجديد، أُضيف {n} يوم',
+      t_squads_set: 'أصبح الحد الأقصى للفرق {n}', t_clans_set: 'أصبح الحد الأقصى للنقابات {n}',
+      t_started: 'انطلق الفريق بنجاح', t_paused: 'تم إيقاف الفريق', t_resumed: 'تم تشغيل الفريق', t_restarted: 'أُعيد تشغيل الفريق',
+      t_pw_changed: 'تم تغيير كلمة المرور بنجاح', done: 'تمّت العملية',
+      e_network: 'تعذّر الاتصال بالشبكة', e_invalid: 'وصل ردّ غير صالح من الخادم', e_login: 'تعذّر تسجيل الدخول',
+      e_load: 'تعذّر تحميل الفرق', e_op: 'لم تكتمل العملية', e_start: 'تعذّر تشغيل الفريق', e_clan: 'رقم النقابة غير صحيح',
+      e_pw_short: 'كلمة المرور الجديدة قصيرة (8 أحرف على الأقل)', e_pw_mismatch: 'كلمتا المرور غير متطابقتين',
+      e_change: 'تعذّر تغيير كلمة المرور', e_pw_short_admin: 'كلمة المرور قصيرة (8 أحرف على الأقل)',
+      e_username: 'اسم المستخدم من 3 إلى 32 خانة (أحرف لاتينية، أرقام، _ . -)', e_create: 'تعذّر إنشاء الحساب',
+      e_num: 'الرقم غير صحيح', e_int: 'أدخل رقماً صحيحاً', e_value: 'أدخل قيمة صحيحة',
+      kicked_msg: 'تم إيقاف حسابك من قِبل الإدارة.', expired_msg: 'انتهى اشتراكك.', session_end: 'انتهت الجلسة، يرجى تسجيل الدخول مجدداً.',
+      e_old_empty: 'اكتب كلمة المرور الحالية', e_old_wrong: 'كلمة المرور الحالية غير صحيحة',
+      e_same: 'يجب أن تختلف كلمة المرور الجديدة عن الحالية',
+      clan_id_lbl: 'رقم النقابة', copy: 'نسخ', copied: 'تم النسخ', no_id: 'غير متوفر', players_id: 'معرّفات اللاعبين',
+
+      /* Landing */
+      land_signin: 'تسجيل الدخول',
+      land_title: 'تركماني ستور',
+      land_tagline: 'بوتات نقابات Free Fire، تنطلق في ثوانٍ.',
+      land_lead: 'تركماني ستور تدير نقابتك في Free Fire نيابةً عنك. شغّل فريقاً من البوتات الآلية ينضم لنقابتك، يلعب مباريات Battle Royale المصنّفة، ويرفع مجد نقابتك — وأنت تتابع كل شيء مباشرةً من لوحة التحكم.',
+      land_start: 'ابدأ مع تركماني ستور',
+      land_f1_t: 'ما هي تركماني ستور؟',
+      land_f1_d: 'تركماني ستور هي لوحة تحكم لنقابات Free Fire. أنشئ حساباً، أضف نقابتك، وشغّل فريقاً من البوتات التي تلعب مباريات مصنّفة لنقابتك.',
+      land_f2_t: 'إطلاق النقابات بسرعة',
+      land_f2_d: 'اختر السيرفر، أدخل رقم النقابة، حدّد حجم الفريق واضغط إطلاق. تنضم البوتات للنقابة وتبدأ المطابقة خلال دقائق.',
+      land_f3_t: 'بوتات تلعب عنك',
+      land_f3_d: 'كل بوت يلعب مباريات مصنّفة حقيقية ويكسب المجد لنقابتك. تابعهم مباشرةً من لوحتك: المباريات الملعوبة، المجد المكتسب، وحالة الفريق.',
+      land_f4_t: 'ابدأ مجاناً',
+      land_f4_d: 'أنشئ حساباً مجانياً واحصل على أكواد هدايا لرصيد مجاني. كل رصيد يشغّل بوتاً واحداً — بدون بطاقة وبدون اشتراك.',
+      land_built: 'من صنع تركماني ستور',
+      land_founder: 'المؤسس والمطوّر',
+      land_join: 'انضمام إلى شانل',
+      land_foot_by: 'by تركماني ستور',
+      land_privacy: 'الخصوصية',
+      land_about: 'حول',
+      land_contact: 'تواصل',
+    },
+    en: {
+      lang_toggle: 'العربية',
+      login_sub: 'Rank Glory System — Rank BR',
+      accounts_note: 'Accounts are issued by the admin only',
+      username: 'Username', password: 'Password',
+      login_btn: 'Sign in', buy_text: 'Want to buy an account? Contact the developer', contact_dev: 'Contact developer',
+      captcha_label: 'Captcha', captcha_ph: 'Enter the result',
+      captcha_wrong: 'Captcha is incorrect, try again',
+      my_dash: 'My dashboard', admin_dash: 'Admin dashboard', full_access: 'Full access', days_left: '{n} days left',
+      account: 'Account', current_account: 'Current account', change_pw: 'Change password', logout: 'Sign out',
+      nav_home: 'Home', nav_clans: 'Clans', nav_squads: 'Squads',
+      days_left_stat: 'Days left', squads: 'Squads', clans: 'Clans', status: 'Status', active: 'Active',
+      home_hint: 'Use <b>Clans</b> to add a clan, and <b>Squads</b> to control the bots.',
+      clan_hint: 'Enter the clan ID and server, then press start. Each squad = <b>4 bots</b>.',
+      clan_id: 'Clan ID', server: 'Server', start_squad: 'Start squad',
+      upgrade_lock: 'You have reached your clan limit. To run more clans, contact the developer.',
+      squads_ctrl: 'Squads & control', refresh: 'Refresh',
+      glory_total: 'Total glory gained across all squads', active_of: '{a} of {n} squads active now',
+      glory_gained: 'Glory gained', glory_gained_short: 'Glory gained',
+      members: 'Members', total_glory: 'Total glory', synced: 'Synced',
+      squad: 'Squad', squads_n: '{n} squads', level: 'Level', owner: 'Owner',
+      running: '{n} active', stopped: 'Stopped', played: 'Games played', active_games: 'Active games',
+      connected: '{n} online', player: 'Player', clan: 'Clan', default_squad: 'Squad',
+      pause: 'Stop', restart: 'Restart', resume: 'Start',
+      loading: 'Loading…', no_teams: 'No squads yet. Add a clan first.', no_teams_admin: 'No squads',
+      total_users: 'Total users', active_users: 'Active users', bots_online: 'Bots online',
+      admin_hint: 'Use the sidebar to manage subscriptions, users and squads.',
+      create_sub: 'Create subscription', subscribers: 'Subscribers', all_teams: 'All squads',
+      new_sub: 'Create new subscription', days_sub: 'Subscription (days)', squads_count: 'Squads', clans_count: 'Clans',
+      create_account: 'Create account', search_ph: 'Search by name…', no_subs: 'No subscribers',
+      active_badge: 'Active', suspended: 'Suspended', expired: 'Expired', days_unit: '{n} days',
+      locked_clan: 'Locked clan', renew: 'Renew', enable: 'Start', kick: 'Stop', reset_pw: 'Password', delete: 'Delete',
+      max_sessions: 'Allowed people (1–30)', max_sessions_short: 'People',
+      sessions: 'People', sessions_title: 'Edit concurrent users', sessions_msg: 'How many people can use {u} at the same time?',
+      sessions_input: 'Count (1–30)', t_sessions_set: 'Concurrent users set to {n}',
+      current: 'Current', new: 'New', pw_ph: 'At least 8 characters', confirm_new: 'Confirm new',
+      save: 'Save', cancel: 'Cancel', confirm: 'Confirm', value: 'Value',
+      stop_squad_title: 'Stop squad', stop_squad_msg: 'Do you want to stop this squad now?',
+      delete_title: 'Delete account', delete_msg: 'Permanently delete {u}? This cannot be undone.',
+      reset_title: 'Reset password', reset_msg: 'Enter a new password for {u}',
+      new_pw_label: 'New password (min 8 characters)',
+      renew_title: 'Renew subscription', renew_msg: 'How many days to add for {u}?', days_input: 'Days (1–365)',
+      squads_title: 'Edit squads', squads_msg: 'Max squads for {u}',
+      clans_title: 'Edit clans', clans_msg: 'Max clans for {u}', count: 'Count',
+      t_created: 'Account created', t_kicked: '{u} was stopped and removed from the system', t_enabled: '{u} started',
+      t_deleted: 'Deleted', t_pw_updated: 'Password updated', t_renewed: 'Renewed +{n} days',
+      t_squads_set: 'Squads set to {n}', t_clans_set: 'Clans set to {n}',
+      t_started: 'Squad started', t_paused: 'Stopped', t_resumed: 'Started', t_restarted: 'Restarted',
+      t_pw_changed: 'Password changed', done: 'Done',
+      e_network: 'Network error', e_invalid: 'Invalid response', e_login: 'Sign-in failed',
+      e_load: 'Could not load squads', e_op: 'Action failed', e_start: 'Start failed', e_clan: 'Invalid clan ID',
+      e_pw_short: 'New password is too short (min 8 characters)', e_pw_mismatch: 'Passwords do not match',
+      e_change: 'Change failed', e_pw_short_admin: 'Password is too short (min 8 characters)',
+      e_username: 'Username: 3–32 characters (letters, numbers, _ . -)', e_create: 'Creation failed',
+      e_num: 'Invalid number', e_int: 'Enter a whole number', e_value: 'Enter a valid value',
+      kicked_msg: 'Your account was stopped by the admin.', expired_msg: 'Your subscription has expired.', session_end: 'Session ended. Please sign in again.',
+      e_old_empty: 'Enter your current password', e_old_wrong: 'Current password is incorrect',
+      e_same: 'New password must be different from the current one',
+      clan_id_lbl: 'Clan ID', copy: 'Copy', copied: 'ID copied', no_id: 'N/A', players_id: 'Player IDs',
+
+      /* Landing */
+      land_signin: 'Sign In',
+      land_title: 'تركماني ستور',
+      land_tagline: 'Free Fire guild bots, launched in seconds.',
+      land_lead: 'تركماني ستور runs your Free Fire guild for you. Launch a squad of automated bots that join your clan, play ranked Battle Royale matches and push your guild glory up — while you watch it live from your dashboard.',
+      land_start: 'Start تركماني ستور',
+      land_f1_t: 'What is تركماني ستور?',
+      land_f1_d: 'تركماني ستور is a control panel for Free Fire guilds. Create an account, add your clan, and launch a squad of bots that plays ranked matches for your guild.',
+      land_f2_t: 'Launch guilds fast',
+      land_f2_d: 'Pick your region, enter your clan ID, choose your squad size and press Launch. Your bots join the guild and start matchmaking in minutes.',
+      land_f3_t: 'Bots that play for you',
+      land_f3_d: 'Every bot plays real ranked matches and earns glory for your guild. Watch them live from your dashboard: matches played, glory earned and squad status.',
+      land_f4_t: 'Free to start',
+      land_f4_d: 'Create a free account and claim gift codes for free credits. One credit launches one bot — no card, no subscription.',
+      land_built: 'Built by تركماني ستور',
+      land_founder: 'Founder & Developer',
+      land_join: 'Join Channel',
+      land_foot_by: 'by تركماني ستور',
+      land_privacy: 'Privacy',
+      land_about: 'About',
+      land_contact: 'Contact',
+    },
+  };
+
+  // Default language: English on first visit
+  let lang = 'en';
+  try { const saved = localStorage.getItem('jxe-lang'); if(saved === 'en' || saved === 'ar') lang = saved; } catch(e) {}
+
+  const t = (key, vars) => {
+    let s = (DICT[lang] && DICT[lang][key]) ?? DICT.ar[key] ?? key;
+    if(vars) for(const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+    return s;
+  };
+
+  let me = null;
+  let allUsers = [];
+  let lastTeams = [];
+  let pollTimer = null;
+  let modalResolve = null;
+  let topTitleKey = 'my_dash';
+
+  // Captcha state
+  let captchaAnswer = null;
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => Number(v) || 0;
+  const fmt = v => num(v).toLocaleString('en-US');
+
+  /* ── Captcha ── */
+  function generateCaptcha(){
+    const a = 2 + Math.floor(Math.random() * 9);
+    const b = 2 + Math.floor(Math.random() * 9);
+    captchaAnswer = a + b;
+    $('captcha-question').textContent = `${a} + ${b} = ?`;
+    $('login-captcha').value = '';
+  }
+
+  /* ── Language ── */
+  function applyStaticLang(){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[aria-label]').forEach(el => {
+      if(el.matches('#sidebar-toggle')) el.setAttribute('aria-label', lang === 'ar' ? 'القائمة' : 'Menu');
+    });
+  }
+
+  function setLang(next){
+    lang = next;
+    try { localStorage.setItem('jxe-lang', lang); } catch(e) {}
+    applyStaticLang();
+    $('top-title').textContent = t(topTitleKey);
+    renderTop();
+    if(me){
+      if(me.is_admin){ renderUsers(); loadAdmin(true); }
+      else { renderUserStats(); renderClans(); renderGloryStrip(lastTeams); renderUserTeams(); }
+    }
+  }
+
+  /* ── Networking ── */
+  async function request(url, body){
+    try{
+      const r = await fetch(url, {
+        method: body === undefined ? 'GET' : 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json'},
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const data = await r.json().catch(() => null);
+      return data && typeof data === 'object' ? data : {ok: false, error: t('e_invalid')};
+    }catch(e){
+      return {ok: false, error: t('e_network')};
+    }
+  }
+  const get  = url => request(url);
+  const post = (url, body = {}) => request(url, body);
+
+  /* ── UI helpers ── */
+  function toast(msg, type = 'ok'){
+    const el = document.createElement('div');
+    const isErr = type === 'err';
+    el.className = 'toast ' + (isErr ? 'err' : 'ok');
+    el.innerHTML = `<i class="fa-solid ${isErr ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${esc(msg)}`;
+    $('toasts').appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function closeModal(id){
+    $(id)?.classList.add('hidden');
+    if(id === 'app-modal' && modalResolve){
+      const r = modalResolve; modalResolve = null; r(null);
+    }
+  }
+
+  function openModal({title, message, input, inputLabel, inputValue, inputType, confirmText, danger}){
+    return new Promise(resolve => {
+      modalResolve = resolve;
+      $('app-modal-title').innerHTML = '<i class="fa-solid fa-circle-question"></i> <span>' + esc(title || t('confirm')) + '</span>';
+      $('app-modal-msg').textContent = message || '';
+      $('app-modal-err').textContent = '';
+      const wrap = $('app-modal-input-wrap');
+      const inp = $('app-modal-input');
+      if(input){
+        wrap.classList.remove('hidden');
+        $('app-modal-input-label').textContent = inputLabel || t('value');
+        inp.type = inputType || 'text';
+        inp.value = inputValue != null ? String(inputValue) : '';
+        setTimeout(() => inp.focus(), 50);
+      } else {
+        wrap.classList.add('hidden');
+        inp.value = '';
+      }
+      const okBtn = $('app-modal-ok');
+      okBtn.textContent = confirmText || t('confirm');
+      okBtn.className = 'btn ' + (danger ? 'btn-danger' : 'btn-primary');
+      okBtn.onclick = () => {
+        let value = true;
+        if(input){
+          value = inp.value.trim();
+          if(!value){ $('app-modal-err').textContent = t('e_value'); return; }
+        }
+        const r = modalResolve; modalResolve = null;
+        $('app-modal').classList.add('hidden');
+        inp.value = '';
+        r(value);
+      };
+      $('app-modal').classList.remove('hidden');
+    });
+  }
+
+  function copyText(value){
+    const done = () => toast(t('copied'));
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e) { toast(t('e_op'), 'err'); }
+      ta.remove();
+    };
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(value).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function closeAccountMenu(){
+    $('account-menu').classList.add('hidden');
+    $('account-toggle').setAttribute('aria-expanded', 'false');
+  }
+  function closeSidebar(){
+    document.querySelectorAll('.sidebar.open').forEach(s => s.classList.remove('open'));
+    $('sidebar-overlay').classList.remove('open');
+  }
+
+  /* ── Views ── */
+  function showView(name){
+    $('view-landing').classList.toggle('hidden', name !== 'landing');
+    $('view-login').classList.toggle('hidden', name !== 'login');
+    $('view-app').classList.toggle('hidden', name !== 'app');
+    window.scrollTo(0, 0);
+  }
+
+  /* ── Session ── */
+  function forceLogoutUI(msg){
+    me = null;
+    clearInterval(pollTimer); pollTimer = null;
+    closeModal('pw-modal'); closeModal('app-modal'); closeSidebar(); closeAccountMenu();
+    lastTeams = []; allUsers = [];
+    $('u-teams').innerHTML = '';
+    $('u-clan-cards').innerHTML = '';
+    $('u-glory-strip').innerHTML = '';
+    $('a-users-list').innerHTML = '';
+    $('a-teams').innerHTML = '';
+    ['login-pass','pw-old','pw-new','pw-new2'].forEach(id => { if($(id)) $(id).value = ''; });
+    showView('landing');
+    if(msg) toast(msg, 'err');
+  }
+
+  async function doLogout(){
+    await post('/api/auth/logout');
+    forceLogoutUI();
+  }
+
+  async function syncSession(){
+    const d = await get('/api/auth/me');
+    if(!d || !d.ok){
+      await post('/api/auth/logout');
+      const msg = d && (d.disabled || d.kicked)
+        ? t('kicked_msg')
+        : (d && d.expired ? t('expired_msg') : t('session_end'));
+      forceLogoutUI(msg);
+      return false;
+    }
+    me = d;
+    renderTop();
+    renderUserStats();
+    return true;
+  }
+
+  async function doLogin(e){
+    e.preventDefault();
+    const err = $('login-err'), btn = $('login-btn');
+    err.textContent = '';
+    const captchaInput = $('login-captcha').value.trim();
+    if(parseInt(captchaInput, 10) !== captchaAnswer){
+      err.textContent = t('captcha_wrong');
+      generateCaptcha();
+      return;
+    }
+    btn.classList.add('loading'); btn.disabled = true;
+    const d = await post('/api/auth/login', {
+      username: $('login-user').value.trim(),
+      password: $('login-pass').value,
+    });
+    $('login-pass').value = '';
+    btn.classList.remove('loading'); btn.disabled = false;
+    if(!d.ok){ err.textContent = d.error || t('e_login'); generateCaptcha(); return; }
+    await boot();
+  }
+
+  async function boot(){
+    const d = await get('/api/auth/me');
+    if(!d.ok){
+      showView('landing');
+      return;
+    }
+    me = d;
+    showView('app');
+    clearInterval(pollTimer);
+
+    const admin = !!d.is_admin;
+    $('admin-panel').classList.toggle('hidden', !admin);
+    $('user-panel').classList.toggle('hidden', admin);
+    topTitleKey = admin ? 'admin_dash' : 'my_dash';
+    $('top-title').textContent = t(topTitleKey);
+    $('account-name').textContent = '@' + (d.username || '');
+    $('open-pw').classList.remove('hidden');
+    renderTop();
+
+    if(admin){
+      await loadAdmin();
+      pollTimer = setInterval(loadAdmin, 15000);
+    } else {
+      renderUserStats();
+      await loadUser();
+      pollTimer = setInterval(async () => {
+        if(await syncSession()) await loadUser(true);
+      }, 3000);
+    }
+  }
+
+  /* ── Top bar ── */
+  function renderTop(){
+    if(!me) return;
+    const days = me.remaining_days ?? me.days ?? 0;
+    $('top-sub').textContent = me.is_admin ? t('full_access') : t('days_left', {n: days});
+  }
+
+  /* ── User stats ── */
+  function renderUserStats(){
+    if(!me || me.is_admin) return;
+    const days = me.remaining_days ?? 0;
+    const sq = me.current_squads || 0, sqMax = me.max_squads || 1;
+    const cl = me.current_clans || 0, clMax = me.max_clans || 1;
+    $('u-days').textContent = days;
+    $('u-squads').textContent = `${sq}/${sqMax}`;
+    $('u-clans').textContent = `${cl}/${clMax}`;
+
+    const atSquadLimit = sq >= sqMax;
+    const atClanLimit = cl >= clMax;
+    $('u-add-clan-card').classList.toggle('hidden', atSquadLimit);
+    $('u-upgrade-lock').classList.toggle('hidden', !(atClanLimit && atSquadLimit));
+
+    const clanInput = $('u-clan-input');
+    if(atClanLimit && me.locked_clan){
+      clanInput.value = String(me.locked_clan);
+      clanInput.readOnly = true;
+    } else {
+      clanInput.readOnly = false;
+    }
+  }
+
+  /* ── Gained glory: field lookup with fallbacks ── */
+  function gainedOf(tm){
+    const info = tm.clan_info || {};
+    return num(tm.glory_gained ?? tm.weekly_glory ?? tm.gained ?? tm.glory ?? info.total_gained ?? info.weekly_gained);
+  }
+
+  function renderClans(){
+    const byClan = new Map();
+    lastTeams.forEach(tm => {
+      const cid = String(tm.clan_id || '');
+      if(!cid) return;
+      const info = tm.clan_info || {};
+      if(!byClan.has(cid)){
+        byClan.set(cid, {
+          id: cid,
+          name: tm.clan_name || info.clan_name || t('clan'),
+          region: tm.region || info.region || 'BD',
+          level: info.level || tm.clan_level || 1,
+          glory: num(info.total_glory),
+          gained: num(info.total_gained || info.weekly_gained),
+          members: num(info.member_count),
+          cap: num(info.capacity) || 55,
+          sync: !!info.sync_ok,
+          squads: 0,
+        });
+      }
+      byClan.get(cid).squads++;
+    });
+    if(!byClan.size && me?.clan?.clan_id){
+      const c = me.clan;
+      byClan.set(String(c.clan_id), {
+        id: String(c.clan_id), name: c.clan_name || t('clan'), region: c.region || 'BD',
+        level: c.level || 1, glory: num(c.total_glory),
+        gained: num(c.total_gained || c.weekly_gained),
+        members: num(c.member_count), cap: num(c.capacity) || 55,
+        sync: !!c.sync_ok, squads: 0,
+      });
+    }
+    $('u-clan-cards').innerHTML = [...byClan.values()].map(c => {
+      const pct = Math.min(100, Math.round((c.members / Math.max(1, c.cap)) * 100));
+      return `
+      <div class="clan-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">${esc(c.name)}</div>
+            <div class="card-meta">${t('server')}: ${esc(c.region)} · ${t('level')} ${esc(c.level)} · ${esc(t('squads_n', {n: c.squads}))}</div>
+            <div class="id-row"><span class="id-lbl">${t('clan_id_lbl')}</span><code class="id-val">${esc(c.id)}</code><button type="button" class="copy-btn" data-copy="${esc(c.id)}" aria-label="${t('copy')}"><i class="fa-regular fa-copy"></i> <span>${t('copy')}</span></button></div>
+          </div>
+          <span class="badge ${c.sync ? '' : 'off'}">${c.sync ? t('synced') : '—'}</span>
+        </div>
+        <div class="glory-hero">
+          <div>
+            <div class="k">${t('glory_gained')}</div>
+            <div class="v">+${fmt(c.gained)}</div>
+          </div>
+          <span class="ico"><i class="fa-solid fa-coins"></i></span>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="k">${t('members')}</div><div class="v">${c.members}/${c.cap}</div></div>
+          <div class="metric"><div class="k">${t('total_glory')}</div><div class="v">${fmt(c.glory)}</div></div>
+        </div>
+        <div class="progress-bar"><span style="width:${pct}%"></span></div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderGloryStrip(teams){
+    if(!teams.length){ $('u-glory-strip').innerHTML = ''; return; }
+    const total = teams.reduce((s, tm) => s + gainedOf(tm), 0);
+    const first = teams[0];
+    const clanName = first.clan_name || (first.clan_info && first.clan_info.clan_name) || t('clan');
+    $('u-glory-strip').innerHTML = `
+      <div class="mini-strip">
+        <div class="ms-item"><span class="ms-k">${t('clan')}</span><b>${esc(clanName)}</b></div>
+        <div class="ms-item"><span class="ms-k">${t('glory_gained')}</span><b class="ms-gold">+${fmt(total)}</b></div>
+      </div>`;
+  }
+
+  function teamCard(tm, owner){
+    const gid = String(tm.group_id || tm.id || '');
+    const bots = Array.isArray(tm.bots || tm.bots_live || tm.accounts) ? (tm.bots || tm.bots_live || tm.accounts) : [];
+    const running = !!(tm.running || tm.active || num(tm.connected_bots) > 0);
+    const liveCount = num(tm.connected_bots || tm.bots_online);
+    const played = num(tm.matches_played || tm.games);
+    const activeMatches = num(tm.active_matches || tm.active_games);
+    const gained = gainedOf(tm);
+
+    const botsHtml = bots.length
+      ? bots.slice(0, 8).map(b => {
+          const on = !!(b.online || b.connected || /ONLINE|IN_MATCH|SEARCHING|IN_TEAM/i.test(String(b.status || '')));
+          const pid = String(b.uid || b.player_id || b.account_id || b.id || '');
+          const pname = b.nickname || b.name || t('player');
+          return `<div class="player-row ${on ? 'on' : ''}"><div class="pr-top"><span class="p-dot"></span><span class="p-name">${esc(pname)}</span></div>${pid ? `<div class="pr-id"><code class="id-val">${esc(pid)}</code></div>` : `<span class="p-na">${t('no_id')}</span>`}</div>`;
+        }).join('')
+      : `<span class="bot-chip">${esc(t('connected', {n: liveCount}))}</span>`;
+
+    const actions = running
+      ? `<button class="btn btn-danger btn-sm" data-team-action="pause" data-gid="${esc(gid)}"><i class="fa-solid fa-stop"></i> ${t('pause')}</button>
+         <button class="btn btn-secondary btn-sm" data-team-action="restart" data-gid="${esc(gid)}"><i class="fa-solid fa-rotate"></i> ${t('restart')}</button>`
+      : `<button class="btn btn-success btn-sm" data-team-action="resume" data-gid="${esc(gid)}"><i class="fa-solid fa-play"></i> ${t('resume')}</button>`;
+
+    return `
+    <div class="team-card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">${esc(tm.clan_name || tm.name || t('default_squad'))}</div>
+          <div class="card-meta">${esc(tm.region || 'BD')} · ID ${esc(tm.clan_id || '—')}${tm.clan_level != null ? ' · Lv ' + esc(tm.clan_level) : ''}${owner ? ' · ' + t('owner') + ': ' + esc(owner) : ''}</div>
+        </div>
+        <span class="badge ${running ? '' : 'idle'}">${running ? '<span class="pulse"></span>' + esc(t('running', {n: liveCount})) : t('stopped')}</span>
+      </div>
+      <div class="glory-hero">
+        <div>
+          <div class="k">${t('glory_gained')}</div>
+          <div class="v">+${fmt(gained)}</div>
+        </div>
+        <span class="ico"><i class="fa-solid fa-coins"></i></span>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">${t('played')}</div><div class="v">${fmt(played)}</div></div>
+        <div class="metric"><div class="k">${t('active_games')}</div><div class="v">${fmt(activeMatches)}</div></div>
+      </div>
+      <div class="p-head">${t('players_id')}</div>
+      <div class="player-list">${botsHtml}</div>
+      <div class="actions">${actions}</div>
+    </div>`;
+  }
+
+  function renderUserTeams(){
+    $('u-teams').innerHTML = lastTeams.length
+      ? lastTeams.map(tm => teamCard(tm)).join('')
+      : `<div class="empty"><i class="fa-solid fa-gamepad"></i>${t('no_teams')}</div>`;
+  }
+
+  async function loadUser(silent){
+    const [sessionOk, d] = await Promise.all([
+      silent ? Promise.resolve(true) : syncSession(),
+      get('/api/teams'),
+    ]);
+    if(!sessionOk) return;
+    if(!d || d.ok === false){
+      if(!silent) toast(d?.error || t('e_load'), 'err');
+      return;
+    }
+    lastTeams = normTeams(d);
+    renderClans();
+    renderGloryStrip(lastTeams);
+    renderUserTeams();
+  }
+
+  function normTeams(d){
+    if(Array.isArray(d)) return d;
+    if(Array.isArray(d?.teams)) return d.teams;
+    if(Array.isArray(d?.data)) return d.data;
+    return [];
+  }
+
+  async function launchSquad(){
+    const err = $('u-err'), btn = $('u-launch');
+    err.textContent = '';
+    const clan_id = $('u-clan-input').value.trim();
+    const region = $('u-region').value;
+    if(!/^\d{3,20}$/.test(clan_id)){ err.textContent = t('e_clan'); return; }
+    btn.classList.add('loading'); btn.disabled = true;
+    const d = await post('/api/user/start_guild', {clan_id, region});
+    btn.classList.remove('loading'); btn.disabled = false;
+    if(!d.ok){ err.textContent = d.error || t('e_start'); toast(d.error || t('e_start'), 'err'); return; }
+    toast(t('t_started'));
+    $('u-clan-input').value = '';
+    await loadUser();
+  }
+
+  async function teamAction(action, gid, btn){
+    if(!gid) return;
+    if(action === 'pause'){
+      const ok = await openModal({title: t('stop_squad_title'), message: t('stop_squad_msg'), confirmText: t('pause'), danger: true});
+      if(!ok) return;
+    }
+    btn.disabled = true;
+    const d = await post('/api/team/action', {action, group_id: gid});
+    btn.disabled = false;
+    if(d.ok){
+      toast({pause: t('t_paused'), resume: t('t_resumed'), restart: t('t_restarted')}[action] || t('done'));
+      if(me?.is_admin) loadAdmin(true); else loadUser(true);
+    } else {
+      toast(d.error || t('e_op'), 'err');
+    }
+  }
+
+  function openPwModal(){
+    ['pw-old','pw-new','pw-new2'].forEach(id => $(id).value = '');
+    $('pw-err').textContent = '';
+    $('pw-modal').classList.remove('hidden');
+    closeAccountMenu();
+  }
+
+  async function changePassword(){
+    const err = $('pw-err'), btn = $('pw-btn');
+    err.textContent = '';
+    const oldPw = $('pw-old').value, newPw = $('pw-new').value, confirmPw = $('pw-new2').value;
+    if(!oldPw){ err.textContent = t('e_old_empty'); return; }
+    if(newPw.length < MIN_PW){ err.textContent = t('e_pw_short'); return; }
+    if(newPw !== confirmPw){ err.textContent = t('e_pw_mismatch'); return; }
+    if(newPw === oldPw){ err.textContent = t('e_same'); return; }
+    btn.classList.add('loading'); btn.disabled = true;
+    const d = await post('/api/user/change_password', {
+      old_password: oldPw,
+      current_password: oldPw,
+      new_password: newPw,
+    });
+    btn.classList.remove('loading'); btn.disabled = false;
+    if(!d.ok){
+      err.textContent = d.error || t('e_change');
+      return;
+    }
+    toast(t('t_pw_changed'));
+    closeModal('pw-modal');
+  }
+
+  /* ── Admin ── */
+  async function loadAdmin(silent){
+    const [st, users, teams] = await Promise.all([
+      get('/api/admin/stats'),
+      get('/api/admin/users'),
+      get('/api/teams'),
+    ]);
+    if(st && st.ok !== false){
+      $('a-users').textContent = st.users ?? st.total_users ?? 0;
+      $('a-active').textContent = st.active_users ?? st.active ?? 0;
+      $('a-squads').textContent = st.squads ?? st.teams ?? st.total_squads ?? 0;
+      $('a-bots').textContent = st.connected_bots ?? st.bots ?? st.online_bots ?? 0;
+    } else if(!silent && st?.error){
+      toast(st.error, 'err');
+    }
+    if(users && users.ok !== false){
+      allUsers = users.users || users.data || [];
+      renderUsers();
+    }
+    const arr = normTeams(teams);
+    lastTeams = arr;
+    $('a-teams').innerHTML = arr.length
+      ? arr.map(tm => teamCard(tm, tm.owner || tm.username || '—')).join('')
+      : `<div class="empty"><i class="fa-solid fa-layer-group"></i>${t('no_teams_admin')}</div>`;
+  }
+
+  function renderUsers(){
+    const q = ($('a-search').value || '').trim().toLowerCase();
+    const list = allUsers.filter(u => !u.is_admin && (!q || String(u.username || '').toLowerCase().includes(q)));
+    const box = $('a-users-list');
+    if(!list.length){
+      box.innerHTML = `<div class="empty"><i class="fa-solid fa-users"></i>${t('no_subs')}</div>`;
+      return;
+    }
+    box.innerHTML = list.map(u => {
+      const disabled = !!u.disabled;
+      const active = !!u.active && !disabled;
+      const name = esc(u.username);
+      const badge = active ? t('active_badge') : (disabled ? t('suspended') : t('expired'));
+      return `<div class="user-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">@${name}</div>
+            <div class="actions" style="margin-top:6px">
+              <span class="badge ${active ? '' : 'off'}">${badge}</span>
+              <span class="badge idle">${esc(t('days_unit', {n: num(u.remaining_days)}))}</span>
+            </div>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="k">${t('squads')}</div><div class="v">${u.current_squads || 0}/${u.max_squads || 1}</div></div>
+          <div class="metric"><div class="k">${t('clans')}</div><div class="v">${u.max_clans || 1}</div></div>
+          <div class="metric"><div class="k">${t('locked_clan')}</div><div class="v" style="font-size:13px">${esc(u.locked_clan || '—')}</div></div>
+          <div class="metric"><div class="k">${t('max_sessions_short')}</div><div class="v">${u.max_sessions || 1}</div></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary btn-sm" data-act="renew" data-user="${name}"><i class="fa-solid fa-calendar-plus"></i> ${t('renew')}</button>
+          <button class="btn btn-secondary btn-sm" data-act="squads" data-user="${name}"><i class="fa-solid fa-users"></i> ${t('squads')}</button>
+          <button class="btn btn-secondary btn-sm" data-act="clans" data-user="${name}"><i class="fa-solid fa-shield"></i> ${t('clans')}</button>
+          <button class="btn btn-secondary btn-sm" data-act="sessions" data-user="${name}"><i class="fa-solid fa-user-lock"></i> ${t('sessions')}</button>
+          ${disabled
+            ? `<button class="btn btn-success btn-sm" data-act="enable" data-user="${name}"><i class="fa-solid fa-play"></i> ${t('enable')}</button>`
+            : `<button class="btn btn-danger btn-sm" data-act="kick" data-user="${name}"><i class="fa-solid fa-stop"></i> ${t('kick')}</button>`}
+          <button class="btn btn-ghost btn-sm" data-act="reset" data-user="${name}"><i class="fa-solid fa-key"></i> ${t('reset_pw')}</button>
+          <button class="btn btn-ghost btn-sm" data-act="delete" data-user="${name}" style="color:var(--bad)"><i class="fa-solid fa-trash"></i> ${t('delete')}</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function adminAction(body, okMsg){
+    const d = await post('/api/admin/user/action', body);
+    if(d.ok){ if(okMsg) toast(okMsg); return d; }
+    toast(d.error || t('e_op'), 'err');
+    return d;
+  }
+
+  async function adminCreateUser(){
+    const err = $('a-err'), btn = $('a-create-btn');
+    err.textContent = '';
+    const username = $('nu-user').value.trim();
+    const password = $('nu-pass').value;
+    const days = Math.min(365, Math.max(1, parseInt($('nu-days').value, 10) || 30));
+    const max_squads = Math.min(50, Math.max(1, parseInt($('nu-squads').value, 10) || 1));
+    const max_clans = Math.min(50, Math.max(1, parseInt($('nu-clans').value, 10) || 1));
+    const max_sessions = Math.min(30, Math.max(1, parseInt($('nu-sessions').value, 10) || 1));
+    if(!/^[A-Za-z0-9_.-]{3,32}$/.test(username)){ err.textContent = t('e_username'); return; }
+    if(password.length < MIN_PW){ err.textContent = t('e_pw_short_admin'); return; }
+    btn.classList.add('loading'); btn.disabled = true;
+    const d = await adminAction({action: 'create_user', username, password, days, max_squads, max_clans, max_sessions}, t('t_created'));
+    btn.classList.remove('loading'); btn.disabled = false;
+    $('nu-pass').value = '';
+    if(d.ok){
+      $('nu-user').value = '';
+      loadAdmin(true);
+    } else {
+      err.textContent = d.error || t('e_create');
+    }
+  }
+
+  const adminActions = {
+    async kick(u){ await adminAction({action: 'kick_user', username: u}, t('t_kicked', {u})); loadAdmin(true); },
+    async enable(u){ await adminAction({action: 'enable_user', username: u}, t('t_enabled', {u})); loadAdmin(true); },
+    async delete(u){
+      const ok = await openModal({title: t('delete_title'), message: t('delete_msg', {u}), confirmText: t('delete'), danger: true});
+      if(!ok) return;
+      await adminAction({action: 'delete_user', username: u}, t('t_deleted'));
+      loadAdmin(true);
+    },
+    async reset(u){
+      const pw = await openModal({
+        title: t('reset_title'),
+        message: t('reset_msg', {u}),
+        input: true, inputLabel: t('new_pw_label'), inputType: 'password',
+        confirmText: t('save'),
+      });
+      if(pw === null) return;
+      if(pw.length < MIN_PW){ toast(t('e_pw_short_admin'), 'err'); return; }
+      const d = await adminAction({action: 'reset_password', username: u, password: pw}, t('t_pw_updated'));
+      if(d.ok) loadAdmin(true);
+    },
+    async renew(u){
+      const s = await openModal({
+        title: t('renew_title'), message: t('renew_msg', {u}),
+        input: true, inputLabel: t('days_input'), inputValue: '30', inputType: 'number', confirmText: t('renew'),
+      });
+      if(s === null) return;
+      const days = Math.min(365, Math.max(1, parseInt(s, 10) || 0));
+      if(!days){ toast(t('e_int'), 'err'); return; }
+      const d = await adminAction({action: 'extend_days', username: u, days}, t('t_renewed', {n: days}));
+      if(d.ok) loadAdmin(true);
+    },
+    async squads(u){
+      const s = await openModal({
+        title: t('squads_title'), message: t('squads_msg', {u}),
+        input: true, inputLabel: t('count'), inputValue: '1', inputType: 'number', confirmText: t('save'),
+      });
+      if(s === null) return;
+      const n = Math.max(1, parseInt(s, 10) || 0);
+      if(!n){ toast(t('e_num'), 'err'); return; }
+      const d = await adminAction({action: 'set_max_squads', username: u, max_squads: n}, t('t_squads_set', {n}));
+      if(d.ok) loadAdmin(true);
+    },
+    async clans(u){
+      const s = await openModal({
+        title: t('clans_title'), message: t('clans_msg', {u}),
+        input: true, inputLabel: t('count'), inputValue: '1', inputType: 'number', confirmText: t('save'),
+      });
+      if(s === null) return;
+      const n = Math.max(1, parseInt(s, 10) || 0);
+      if(!n){ toast(t('e_num'), 'err'); return; }
+      const d = await adminAction({action: 'set_max_clans', username: u, max_clans: n}, t('t_clans_set', {n}));
+      if(d.ok) loadAdmin(true);
+    },
+    async sessions(u){
+      const s = await openModal({
+        title: t('sessions_title'), message: t('sessions_msg', {u}),
+        input: true, inputLabel: t('sessions_input'), inputValue: '1', inputType: 'number', confirmText: t('save'),
+      });
+      if(s === null) return;
+      const n = Math.min(30, Math.max(1, parseInt(s, 10) || 0));
+      if(!n){ toast(t('e_num'), 'err'); return; }
+      const d = await adminAction({action: 'set_max_sessions', username: u, max_sessions: n}, t('t_sessions_set', {n}));
+      if(d.ok) loadAdmin(true);
+    },
+  };
+
+  /* ── Navigation ── */
+  function switchTab(btn){
+    const panel = btn.closest('#user-panel, #admin-panel');
+    if(!panel) return;
+    panel.querySelectorAll('.sidebar-item').forEach(x => x.classList.toggle('active', x === btn));
+    panel.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === btn.dataset.tab));
+    closeSidebar();
+  }
+
+  /* ── Event wiring (no inline handlers) ── */
+  document.addEventListener('click', async e => {
+    const tg = e.target;
+
+    if(!tg.closest('.topbar-actions')) closeAccountMenu();
+
+    const copyBtn = tg.closest('[data-copy]');
+    if(copyBtn){ copyText(copyBtn.dataset.copy); return; }
+
+    const langBtn = tg.closest('[data-lang-toggle]');
+    if(langBtn){ setLang(lang === 'ar' ? 'en' : 'ar'); return; }
+
+    const sidebarItem = tg.closest('.sidebar-item');
+    if(sidebarItem){ switchTab(sidebarItem); return; }
+
+    const teamBtn = tg.closest('[data-team-action]');
+    if(teamBtn){ await teamAction(teamBtn.dataset.teamAction, teamBtn.dataset.gid, teamBtn); return; }
+
+    const actBtn = tg.closest('[data-act]');
+    if(actBtn){
+      const fn = adminActions[actBtn.dataset.act];
+      if(fn) await fn(actBtn.dataset.user, actBtn);
+      return;
+    }
+
+    const refresh = tg.closest('[data-refresh]');
+    if(refresh){
+      if(refresh.dataset.refresh === 'admin') loadAdmin(); else loadUser();
+      return;
+    }
+
+    const close = tg.closest('[data-close]');
+    if(close){ closeModal(close.dataset.close); return; }
+
+    if(tg.closest('[data-modal-cancel]')){ closeModal('app-modal'); return; }
+
+    if(tg.id === 'pw-modal'){ closeModal('pw-modal'); return; }
+    if(tg.id === 'app-modal'){ closeModal('app-modal'); return; }
+    if(tg.id === 'sidebar-overlay'){ closeSidebar(); return; }
+  });
+
+  // Landing buttons
+  ['land-signin','land-signin2','land-start'].forEach(id => {
+    const el = $(id);
+    if(el) el.addEventListener('click', () => {
+      generateCaptcha();
+      showView('login');
+    });
+  });
+
+  // Captcha refresh
+  $('captcha-refresh').addEventListener('click', generateCaptcha);
+
+  $('account-toggle').addEventListener('click', e => {
+    e.stopPropagation();
+    const menu = $('account-menu');
+    const opening = menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !opening);
+    $('account-toggle').setAttribute('aria-expanded', String(opening));
+  });
+  $('open-pw').addEventListener('click', openPwModal);
+  $('logout-btn').addEventListener('click', doLogout);
+  $('sidebar-toggle').addEventListener('click', () => {
+    const panel = document.querySelector('#user-panel:not(.hidden), #admin-panel:not(.hidden)');
+    const side = panel?.querySelector('.sidebar');
+    if(!side) return;
+    const open = !side.classList.contains('open');
+    side.classList.toggle('open', open);
+    $('sidebar-overlay').classList.toggle('open', open);
+  });
+  $('login-form').addEventListener('submit', doLogin);
+  $('u-launch').addEventListener('click', launchSquad);
+  $('a-create-btn').addEventListener('click', adminCreateUser);
+  $('pw-btn').addEventListener('click', changePassword);
+  $('a-search').addEventListener('input', renderUsers);
+
+  window.addEventListener('pagehide', () => { clearInterval(pollTimer); });
+
+  /* ── Show / hide password toggles ── */
+  const EYE_ON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.5 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  function addPwToggles(){
+    document.querySelectorAll('input[type=password]').forEach(inp => {
+      if(inp.parentElement.classList.contains('pw-wrap')) return;
+      const wrap = document.createElement('div');
+      wrap.className = 'pw-wrap';
+      inp.parentNode.insertBefore(wrap, inp);
+      wrap.appendChild(inp);
+      const eye = document.createElement('button');
+      eye.type = 'button';
+      eye.className = 'pw-eye';
+      eye.setAttribute('aria-label', lang === 'ar' ? 'إظهار كلمة المرور' : 'Show password');
+      eye.innerHTML = EYE_ON;
+      eye.addEventListener('click', () => {
+        const show = inp.type === 'password';
+        inp.type = show ? 'text' : 'password';
+        eye.innerHTML = show ? EYE_OFF : EYE_ON;
+        eye.setAttribute('aria-label', (show ? (lang === 'ar' ? 'إخفاء كلمة المرور' : 'Hide password') : (lang === 'ar' ? 'إظهار كلمة المرور' : 'Show password')));
+      });
+      wrap.appendChild(eye);
+    });
+  }
+
+  addPwToggles();
+  try{
+    if(window.top !== window.self){ document.documentElement.style.display = 'none'; }
+  }catch(e){
+    document.documentElement.style.display = 'none';
+  }
+
+  generateCaptcha();
+  applyStaticLang();
+  boot();
+})();
+</script>
+</body>
+</html>
